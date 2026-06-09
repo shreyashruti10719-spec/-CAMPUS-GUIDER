@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Campus Guider - A Guide for New Students | SAGE UNIVERSITY BHOPAL</title>
+<style>
+  /* =========================================
+     CAMPUS GUIDER - Single File Website
+     Made for First Year Micro Project
+     ========================================= */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ---------- Navigation Bar ---------- */
+  nav {
+    background: var(--primary);
+    color: white;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  nav .logo {
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  nav .logo span { font-size: 28px; }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s;
+  }
+  nav ul li a:hover { opacity: 0.75; }
+
+  /* ---------- Hero Section ---------- */
+  .hero {
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+  }
+  .hero p {
+    font-size: 20px;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    opacity: 0.95;
+  }
+  .hero button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 36px;
+    font-size: 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+
+  /* ---------- Sections ---------- */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+  section h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+  }
+  section .subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+
+  /* ---------- Cards Grid ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border-top: 4px solid var(--primary);
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  }
+  .card .icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    font-size: 19px;
+  }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- Cab Pool Section Styles ---------- */
+  .cab-container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  @media (max-width: 768px) {
+    .cab-container { grid-template-columns: 1fr; }
+  }
+  .cab-form-box h3, .cab-threads h3 {
+    color: var(--primary-dark);
+    margin-bottom: 15px;
+    font-size: 20px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .form-group {
+    margin-bottom: 15px;
+  }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--primary);
+  }
+  .cab-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.2s;
+  }
+  .cab-btn:hover { background: var(--primary-dark); }
+  
+  .ride-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+  }
+  .ride-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--success);
+    position: relative;
+  }
+  .ride-card h4 { color: #0f172a; margin-bottom: 5px; font-size: 16px;}
+  .ride-meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .ride-details { font-size: 14px; margin-bottom: 10px; }
+  .join-btn {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .join-btn:hover { opacity: 0.9; }
+
+  /* ---------- Featured Clubs (SSAC/NSS Expansion) ---------- */
+  .featured-clubs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+  .club-box {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-top: 5px solid var(--primary);
+  }
+  .club-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  .club-header .club-icon {
+    font-size: 40px;
+  }
+  .club-header h3 {
+    font-size: 22px;
+    color: var(--primary-dark);
+  }
+  .club-motto {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .club-info-list {
+    margin: 15px 0;
+    padding-left: 20px;
+    font-size: 14px;
+  }
+  .club-info-list li { margin-bottom: 6px; }
+  .club-btn {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+    display: inline-block;
+    margin-top: 10px;
+  }
+  .club-btn:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  /* ---------- Contacts ---------- */
+  .contact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .contact-item {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    border-left: 5px solid var(--accent);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .contact-item h4 { color: var(--primary-dark); margin-bottom: 4px; }
+  .contact-item .role { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
+  .contact-item .info { font-size: 14px; }
+  .contact-item .info strong { color: var(--text); }
+
+  /* ---------- FAQ ---------- */
+  .faq-item {
+    background: white;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .faq-question {
+    padding: 16px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    transition: background 0.2s;
+  }
+  .faq-question:hover { background: #f1f5f9; }
+  .faq-question .arrow { transition: transform 0.3s; font-size: 18px; }
+  .faq-item.active .arrow { transform: rotate(180deg); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 20px;
+    color: var(--muted);
+  }
+  .faq-item.active .faq-answer {
+    max-height: 200px;
+    padding: 0 20px 16px 20px;
+  }
+
+  /* ---------- Rules ---------- */
+  .rules-list {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .rules-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    list-style: none;
+    position: relative;
+    padding-left: 30px;
+  }
+  .rules-list li:last-child { border-bottom: none; }
+  .rules-list li::before {
+    content: "✓";
+    color: var(--success);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    font-size: 18px;
+  }
+
+  /* ---------- Map Section ---------- */
+  .map-wrapper {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .campus-map {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    margin: 0 auto;
+    background: #e0f2fe;
+    border-radius: 10px;
+    position: relative;
+    border: 2px dashed var(--primary);
+  }
+  .map-marker {
+    position: absolute;
+    background: var(--danger);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+  .map-marker:hover { transform: scale(1.15); z-index: 5; }
+  .marker-library { top: 20%; left: 15%; background: #2563eb; }
+  .marker-cafeteria { top: 60%; left: 30%; background: #f59e0b; }
+  .marker-hostel { top: 30%; left: 65%; background: #10b981; }
+  .marker-cse { top: 70%; left: 70%; background: #8b5cf6; }
+  .marker-admin { top: 15%; left: 45%; background: #ef4444; }
+  .marker-sports { top: 80%; left: 12%; background: #06b6d4; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--text);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+  }
+  footer p { margin-bottom: 8px; }
+  footer a { color: #93c5fd; text-decoration: none; }
+
+  /* ---------- Search Bar ---------- */
+  .search-bar {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .search-bar input {
+    padding: 12px 18px;
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid var(--border);
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .search-bar input:focus { border-color: var(--primary); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    nav { flex-direction: column; gap: 12px; }
+    nav ul { gap: 12px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>🎓</span> Campus Guider</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#map">Map</a></li>
+    <li><a href="#cabpool">Cab Sharing</a></li>
+    <li><a href="#clubs">Clubs & Fests</a></li>
+    <li><a href="#contacts">Contacts</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#rules">Rules</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <h1>Welcome to SAGE University Bhopal</h1>
+  <p>Your one-stop guide as a new student. Find your classrooms, travel companions, clubs, and everything you need to settle in smoothly!</p>
+  <button onclick="document.getElementById('map').scrollIntoView({behavior:'smooth'})">Explore Campus</button>
+</header>
+
+<section id="map">
+  <h2>🗺️ Campus Map & Locations</h2>
+  <p class="subtitle">Hover over each marker to know the place. Click for more info.</p>
+  <div class="map-wrapper">
+    <div class="campus-map">
+      <div class="map-marker marker-library" onclick="alert('📚 Central Library: 1st Floor, Block A. Timings: 8 AM - 8 PM')">📚 Library</div>
+      <div class="map-marker marker-cafeteria" onclick="alert('🍔 Cafeteria: Ground Floor, Block C. Timings: 8 AM - 9 PM')">🍔 Cafeteria</div>
+      <div class="map-marker marker-hostel" onclick="alert('🏠 Hostel Block: Boys & Girls hostels available. Contact warden for details.')">🏠 Hostel</div>
+      <div class="map-marker marker-cse" onclick="alert('💻 CSE Department: Block B, 2nd Floor')">💻 CSE Dept</div>
+      <div class="map-marker marker-admin" onclick="alert('🏢 Admin Office: Block A, Ground Floor. Timings: 9 AM - 5 PM')">🏢 Admin</div>
+      <div class="map-marker marker-sports" onclick="alert('⚽ Sports Ground: Behind Block D. Open till 7 PM')">⚽ Sports</div>
+    </div>
+  </div>
+
+  <br>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Central Library</h3>
+      <p>Over 50,000 books, journals, and digital resources. Free Wi-Fi available.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🍔</div>
+      <h3>Cafeteria</h3>
+      <p>Affordable meals, snacks, and beverages. Veg & Non-veg options available.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏠</div>
+      <h3>Hostel Facility</h3>
+      <p>Separate hostels for boys and girls with mess, Wi-Fi, and 24x7 security.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚽</div>
+      <h3>Sports Complex</h3>
+      <p>Cricket, football, basketball, badminton, and indoor games.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🧪</div>
+      <h3>Laboratories</h3>
+      <p>Modern labs for all departments — well-equipped with latest technology.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏥</div>
+      <h3>Medical Centre</h3>
+      <p>On-campus medical facility for emergencies. Available 24x7.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Cab Sharing & Discussion Section ========== -->
+<section id="cabpool" style="background: #f0fdfa; max-width: 100%; padding: 60px 0;">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+    <h2>🚖 Student Cab Pooling Discussion</h2>
+    <p class="subtitle">Save money and commute together! Coordinate rides to Bhopal Junction, Habibganj (RKMP), or the airport here.</p>
+    
+    <div class="cab-container">
+      <!-- Create Request Form -->
+      <div class="cab-form-box">
+        <h3>Post a Ride Request</h3>
+        <form id="cabForm" onsubmit="addRide(event)">
+          <div class="form-group">
+            <label for="studentName">Your Name</label>
+            <input type="text" id="studentName" placeholder="e.g., Amit Sharma" required>
+          </div>
+          <div class="form-group">
+            <label for="routeFrom">From</label>
+            <select id="routeFrom" required>
+              <option value="SAGE Campus">SAGE Campus</option>
+              <option value="Bhopal Junction (Station)">Bhopal Junction (Station)</option>
+              <option value="Rani Kamalapati (RKMP)">Rani Kamalapati (RKMP)</option>
+              <option value="Bhopal Airport">Bhopal Airport</option>
+              <option value="Mp Nagar">MP Nagar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="routeTo">To</label>
+            <select id="routeTo" required>
+              <option value="Rani Kamalapati (RKMP)">Rani Kamalapati (RKMP)</option>
+              <option value="SAGE Campus">SAGE Campus</option>
+              <option value="Bhopal Junction (Station)">Bhopal Junction (Station)</option>
+              <option value="Bhopal Airport">Bhopal Airport</option>
+              <option value="Mp Nagar">MP Nagar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rideTime">Departure Time</label>
+            <input type="text" id="rideTime" placeholder="e.g., Evening 4:30 PM" required>
+          </div>
+          <div class="form-group">
+            <label for="seats">Seats Needed / Available</label>
+            <input type="number" id="seats" min="1" max="4" placeholder="e.g., 2" required>
+          </div>
+          <button type="submit" class="cab-btn">Post to Board</button>
+        </form>
+      </div>
+
+      <!-- Active Discussion Threads -->
+      <div class="cab-threads">
+        <h3>Active Travel Discussions</h3>
+        <div class="ride-list" id="rideList">
+          <!-- Sample Thread 1 -->
+          <div class="ride-card">
+            <h4>Rohan Verma &amp; 1 other</h4>
+            <div class="ride-meta">📍 Route: <strong>SAGE Campus ➔ RKMP Station</strong></div>
+            <div class="ride-details">Leaving tomorrow at roughly 2:00 PM. Have booked an Ola. Looking for 2 more people to split the bill.</div>
+            <button class="join-btn" onclick="alert('Connect with Rohan via Student Helpdesk or match on WhatsApp group!')">Connect &amp; Discuss</button>
+          </div>
+          <!-- Sample Thread 2 -->
+          <div class="ride-card" style="border-left-color: var(--accent);">
+            <h4>Sneha Kapoor</h4>
+            <div class="ride-meta">📍 Route: <strong>Bhopal Junction ➔ SAGE Campus</strong></div>
+            <div class="ride-details">Train reaches at morning 7:15 AM. Anyone arriving at the same time who wants to share an auto or cab?</div>
+            <button class="join-btn" onclick="alert('Connect with Sneha via Student Helpdesk or match on WhatsApp group!')">Connect &amp; Discuss</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Expanded SSAC & NSS Clubs Section ========== -->
+<section id="clubs" style="background: #fff7ed; max-width: 100%; padding: 60px 0;">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+    <h2>🎉 Core Student Activities & Clubs</h2>
+    <p class="subtitle">Get involved, master your skills, and lead campus life!</p>
+    
+    <div class="featured-clubs">
+      <!-- SSAC Detailed Box -->
+      <div class="club-box" style="border-top-color: #ef4444;">
+        <div class="club-header">
+          <div class="club-icon">🤝</div>
+          <h3>SSAC (SAGE Student Activity Council)</h3>
+        </div>
+        <p class="club-motto">"By the students, for the students"</p>
+        <p>The apex body coordinating structural fests, student welfare panels, cultural showcases, and official flagship department events at SAGE University Bhopal.</p>
+        <ul class="club-info-list">
+          <li><strong>Focus:</strong> Management, Leadership, Fest Operations</li>
+          <li><strong>Major Event:</strong> Annual Mega Cultural Fest</li>
+          <li><strong>Office Location:</strong> Block A, Room 102</li>
+        </ul>
+        <button class="club-btn" onclick="alert('Registration open for first year management volunteers! Visit Room 102.')">Apply for Core Council</button>
+      </div>
+
+      <!-- NSS Detailed Box -->
+      <div class="club-box" style="border-top-color: #10b981;">
+        <div class="club-header">
+          <div class="club-icon">🦁</div>
+          <h3>NSS (National Service Scheme)</h3>
+        </div>
+        <p class="club-motto">"Not Me, But You"</p>
+        <p>A flagship social wing dedicated to instilling civic responsibilities. Participate actively in public welfare outreach programs and structural societal improvement campaigns.</p>
+        <ul class="club-info-list">
+          <li><strong>Focus:</strong> Tree Plantation, Blood Drives, Rural Camps</li>
+          <li><strong>Certification:</strong> Merit Certifications awarded for career profiles</li>
+          <li><strong>Meets:</strong> Alternating Weekends (Field work)</li>
+        </ul>
+        <button class="club-btn" onclick="alert('NSS Enrollment forms are available at the main admin desk. Join today!')">Join as Volunteer</button>
+      </div>
+    </div>
+
+    <!-- Other Clubs Grid Info -->
+    <div class="grid">
+      <div class="card" style="border-top-color: #f59e0b;">
+        <div class="icon">💻</div>
+        <h3>TechFest 2026</h3>
+        <p>Coding contests, hackathons, and innovative structural projects display. Slated for the upcoming mid-semester session.</p>
+      </div>
+      <div class="card" style="border-top-color: #8b5cf6;">
+        <div class="icon">🎵</div>
+        <h3>Music & Dance Club</h3>
+        <p>Join the cultural team. Weekly practices every Saturda
